@@ -80,17 +80,19 @@ def plot_knn_predictions(
     y_test: pd.Series, y_pred: np.ndarray, output_path: Path, plot: bool = False
 ):
     """Plot KNN predictions vs actual"""
-    if plot:
-        fig, ax = plt.subplots(figsize=(12, 6))
+    if not plot:
+        return
 
-        ax.plot(y_test.index, y_test, label="Actual", color="#4A90A4", linewidth=1.2)
-        ax.plot(y_test.index, y_pred, label="Predicted", color="#D4A574", linewidth=1.2)
-        ax.set_xlabel("Date")
-        ax.set_ylabel("Temperature (°C)")
-        ax.legend(loc="best")
+    fig, ax = plt.subplots(figsize=(12, 6))
 
-        plt.savefig(output_path, dpi=100, bbox_inches="tight")
-        plt.close()
+    ax.plot(y_test.index, y_test, label="Actual", color="#4A90A4", linewidth=1.2)
+    ax.plot(y_test.index, y_pred, label="Predicted", color="#D4A574", linewidth=1.2)
+    ax.set_xlabel("Date")
+    ax.set_ylabel("Temperature (°C)")
+    ax.legend(loc="best")
+
+    plt.savefig(output_path, dpi=100, bbox_inches="tight")
+    plt.close()
 
 
 def plot_kernel_smoothing(
@@ -101,24 +103,26 @@ def plot_kernel_smoothing(
     plot: bool = False,
 ):
     """Plot kernel smoothing results"""
-    if plot:
-        fig, ax = plt.subplots(figsize=(12, 6))
+    if not plot:
+        return
 
-        data_reset = data.reset_index()
-        ax.plot(
-            data_reset["Date"],
-            data_reset[target_col],
-            label="Original",
-            alpha=0.6,
-            color="#4A90A4",
-            linewidth=1.2,
-        )
-        ax.plot(
-            data_reset["Date"], y_pred, label="Smoothed", color="#D4A574", linewidth=1.2
-        )
-        ax.set_xlabel("Date")
-        ax.set_ylabel("Temperature (°C)")
-        ax.legend(loc="best")
+    fig, ax = plt.subplots(figsize=(12, 6))
 
-        plt.savefig(output_path, dpi=100, bbox_inches="tight")
-        plt.close()
+    data_reset = data.reset_index()
+    ax.plot(
+        data_reset["Date"],
+        data_reset[target_col],
+        label="Original",
+        alpha=0.6,
+        color="#4A90A4",
+        linewidth=1.2,
+    )
+    ax.plot(
+        data_reset["Date"], y_pred, label="Smoothed", color="#D4A574", linewidth=1.2
+    )
+    ax.set_xlabel("Date")
+    ax.set_ylabel("Temperature (°C)")
+    ax.legend(loc="best")
+
+    plt.savefig(output_path, dpi=100, bbox_inches="tight")
+    plt.close()
